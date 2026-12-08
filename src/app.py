@@ -105,6 +105,16 @@ def signup_for_activity(activity_name: str, email: str):
             detail="Student is already signed up"
         )
 
+    max_participants = activity["max_participants"]
+    if (
+        max_participants is not None
+        and len(activity["participants"]) >= max_participants
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Activity is full"
+        )
+
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
